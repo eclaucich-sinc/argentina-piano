@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Piano Argentino</title>
+  <meta name="description" content="The map of Argentina as a piano: every province is a key.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎹</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <section class="map-wrap" id="mapWrap">
+      <svg id="map" role="img" aria-label="Map of Argentina. Each province is a piano key."></svg>
+      <div class="ticker" id="ticker" aria-live="off">
+        <span class="t-name" id="tName"></span>
+        <span class="t-note" id="tNote"></span>
+      </div>
+    </section>
+
+    <div class="keys" id="keys" aria-label="Keyboard: one key per province"></div>
+
+    <aside class="panel">
+      <header class="brand">
+        <h1>Piano <span>Argentino</span></h1>
+      </header>
+
+      <section class="block">
+        <h2>Canciones</h2>
+        <div class="songs" id="songs"></div>
+        <label class="btn ghost midi-btn">
+          <input type="file" id="midiInput" accept=".mid,.midi,audio/midi,audio/x-midi" hidden>
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Cargar archivo MIDI...
+        </label>
+      </section>
+
+      <section class="block transport">
+        <div class="now">
+          <div class="now-title" id="nowTitle">—</div>
+          <div class="now-sub" id="nowSub"></div>
+        </div>
+        <div class="buttons">
+          <button class="btn primary" id="playBtn" type="button"></button>
+          <button class="btn" id="stopBtn" type="button" aria-label="Stop">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>
+            Stop
+          </button>
+        </div>
+        <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position">
+        <div class="times"><span id="tCur">0:00</span><span id="tDur">0:00</span></div>
+      </section>
+
+      <section class="block settings">
+        <div class="row">
+          <label for="speed">Velocidad</label>
+          <input type="range" id="speed" min="0.5" max="2" step="0.05" value="1">
+          <output id="speedOut" for="speed">1.00×</output>
+        </div>
+        <div class="row">
+          <label for="volume">Volumen</label>
+          <input type="range" id="volume" min="0" max="1" step="0.01" value="0.8">
+          <span></span>
+        </div>
+        <div class="row">
+          <span>Sonido</span>
+          <div class="seg" id="instr" role="group" aria-label="Instrument">
+            <button type="button" data-v="piano" class="on">Piano</button>
+            <button type="button" data-v="musicbox">Caja musical</button>
+            <button type="button" data-v="synth">Synth</button>
+          </div>
+        </div>
+        <label class="toggle"><input type="checkbox" id="keepPaint" checked> Dejar pintado </label>
+        <label class="toggle"><input type="checkbox" id="showLabels"> Mostrar nombre de notas en el mapa </label>
+        <button class="btn small" id="clearBtn" type="button">Limpiar pintura</button>
+      </section>
+
+      <section class="block">
+        <h2>Provincias más tocadas<span class="count" id="noteCount"></span></h2>
+        <ol class="stats" id="stats"></ol>
+      </section>
+    </aside>
+  </div>
+
+  <div class="tooltip" id="tooltip" hidden></div>
+  <div class="drop" id="drop"><div>Agregá un archivo MIDI 🎶</div></div>
+
+  <script src="js/map-data.js"></script>
+  <script src="js/songs.js"></script>
+  <script src="js/midi.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
